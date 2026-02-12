@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Citizen - Smart Government Service Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.2rem 2rem;
+            color: white;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .search-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+        }
+
+        .search-section h2 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .search-section p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-section input {
+            flex: 1;
+            min-width: 280px;
+            padding: 16px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .search-section input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-section button {
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-section button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 16px;
+            color: #667eea;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .results-section.show {
+            display: block;
+        }
+
+        .service-header {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 6px solid #667eea;
+        }
+
+        .service-header h1 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 40px;
+            text-transform: capitalize;
+            font-weight: 700;
+        }
+
+        .service-meta {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding-top: 1.5rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .meta-item i {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .meta-label {
+            color: #999;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .meta-value {
+            color: #333;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .answer-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.3);
+            line-height: 1.8;
+        }
+
+        .answer-box h3 {
+            margin-bottom: 1.5rem;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+        }
+
+        .answer-box p {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .tab-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .info-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .info-item {
+            padding: 1.8rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item h4 {
+            color: #667eea;
+            margin-bottom: 0.8rem;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        .info-item p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .document-list, .steps-list {
+            list-style: none;
+        }
+
+        .document-list li, .steps-list li {
+            padding: 1rem 0;
+            padding-left: 2.5rem;
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .document-list li:last-child, .steps-list li:last-child {
+            border-bottom: none;
+        }
+
+        .document-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .steps-list li:before {
+            content: attr(data-number);
+            position: absolute;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .detailed-guide {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            line-height: 1.8;
+        }
+
+        .detailed-guide h2 {
+            color: #667eea;
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .detailed-guide h2:first-child {
+            margin-top: 0;
+        }
+
+        .detailed-guide h3 {
+            color: #764ba2;
+            margin-top: 1.8rem;
+            margin-bottom: 1rem;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .detailed-guide ul, .detailed-guide ol {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detailed-guide li {
+            margin-bottom: 0.8rem;
+            line-height: 1.7;
+        }
+
+        .detailed-guide a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .detailed-guide a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-top: 2rem;
+            text-align: center;
+            color: #666;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer i {
+            color: #667eea;
+            margin-right: 8px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .search-section {
+                padding: 1.5rem;
+            }
+
+            .service-header {
+                padding: 1.5rem;
+            }
+
+            .service-header h1 {
+                font-size: 28px;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .search-section input {
+                min-width: 100%;
+            }
+
+            .search-section button {
+                width: 100%;
+            }
+
+            .service-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>🌿 Zen Citizen AI</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <h2>🔍 Government Service Guidance</h2>
+            <p>Get comprehensive, detailed information about Indian government services from official sources</p>
+            <div class="input-group">
+                <input type="text" id="searchInput" placeholder="Ask about passport, voter ID, aadhaar, driving license..." value="aadhaar">
+                <button onclick="searchService()">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p><strong>Gathering comprehensive information from official government sources...</strong></p>
+            <p style="font-size: 14px; margin-top: 1rem;">This usually takes less than 2 seconds</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection">
+            <!-- Service Header -->
+            <div class="service-header" id="serviceHeader"></div>
+
+            <!-- Quick Answer -->
+            <div class="answer-box" id="answerBox"></div>
+
+            <!-- Tabs for Different Information -->
+            <div class="tabs" id="tabsContainer">
+                <button class="tab-btn active" onclick="switchTab('overview')">📄 Overview</button>
+                <button class="tab-btn" onclick="switchTab('eligibility')">✅ Eligibility</button>
+                <button class="tab-btn" onclick="switchTab('documents')">📋 Documents</button>
+                <button class="tab-btn" onclick="switchTab('process')">🔄 Process</button>
+                <button class="tab-btn" onclick="switchTab('details')">📖 Full Guide</button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="tab-content active" id="overview-tab">
+                <div class="info-card" id="overviewContent"></div>
+            </div>
+
+            <!-- Eligibility Tab -->
+            <div class="tab-content" id="eligibility-tab">
+                <div class="info-card" id="eligibilityContent"></div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div class="tab-content" id="documents-tab">
+                <div class="info-card" id="documentsContent"></div>
+            </div>
+
+            <!-- Process Tab -->
+            <div class="tab-content" id="process-tab">
+                <div class="info-card" id="processContent"></div>
+            </div>
+
+            <!-- Full Details Tab -->
+            <div class="tab-content" id="details-tab">
+                <div class="detailed-guide" id="detailedContent"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer" id="footerContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+
+        function searchService() {
+            const query = document.getElementById('searchInput').value;
+            if (!query.trim()) {
+                alert('Please enter a service name');
+                return;
+            }
+            fetchGuidance(query);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            document.getElementById(tabName + '-tab').classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        async function fetchGuidance(question) {
+            const loading = document.getElementById('loading');
+            const results = document.getElementById('resultsSection');
+            
+            loading.classList.add('show');
+            results.classList.remove('show');
+
+            try {
+                const response = await fetch(`${API_URL}/api/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ question: question })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch guidance');
+                }
+
+                const data = await response.json();
+                loading.classList.remove('show');
+                displayResults(data);
+                results.classList.add('show');
+
+            } catch (error) {
+                loading.classList.remove('show');
+                results.classList.add('show');
+                document.getElementById('serviceHeader').innerHTML = `
+                    <h1 style="color: #c33;">❌ Error</h1>
+                    <p>${error.message}. Please ensure the backend server is running.</p>
+                `;
+            }
+        }
+
+        function displayResults(data) {
+            const db = data.databaseRecord;
+
+            // Header
+            document.getElementById('serviceHeader').innerHTML = `
+                <h1>${data.service}</h1>
+                <div class="service-meta">
+                    <div class="meta-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <div><span class="meta-label">Confidence</span><br><span class="meta-value">${data.confidenceLevel}</span></div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-database"></i>
+                        <div><span class="meta-label">Sources</span><br><span class="meta-value">${data.sourcesUsed.join(', ')}</span></div>
+                    </div>
+                    <div class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <div><span class="meta-label">Updated</span><br><span class="meta-value">${new Date(data.timestamp).toLocaleDateString()}</span></div>
+                    </div>
+                </div>
+            `;
+
+            // Answer Box
+            document.getElementById('answerBox').innerHTML = `
+                <h3><i class="fas fa-lightbulb"></i> Overview & Quick Answer</h3>
+                <p>${data.answer}</p>
+            `;
+
+            if (db) {
+                // Overview Tab
+                document.getElementById('overviewContent').innerHTML = `
+                    <h3><i class="fas fa-file-alt"></i> Service Overview</h3>
+                    <p>${db.overview}</p>
+                    <div style="margin-top: 2rem;">
+                        <h3 style="font-size: 18px; color: #764ba2; margin-bottom: 1.5rem;">📌 Key Information at a Glance</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <h4>💰 Fees & Charges</h4>
+                                <p>${db.fees || 'Free'}</p>
+                            </div>
+                            <div class="info-item">
+                                <h4>⏱️ Processing Timeline</h4>
+                                <p>${db.processingTime || 'Varies'}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Eligibility Tab
+                document.getElementById('eligibilityContent').innerHTML = `
+                    <h3><i class="fas fa-check-circle"></i> Eligibility Criteria</h3>
+                    <p style="margin-bottom: 1.5rem; font-size: 15px; line-height: 1.7;">${db.eligibility}</p>
+                    <div style="padding: 1.5rem; background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%); border-radius: 12px; border-left: 4px solid #667eea;">
+                        <h4 style="color: #667eea; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-info-circle"></i> Important Points
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #667eea; position: absolute; left: 0;"></i>
+                                Verify all eligibility criteria carefully before applying
+                            </li>
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #667eea; position: absolute; left: 0;"></i>
+                                Contact the official department if unsure about any criteria
+                            </li>
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #667eea; position: absolute; left: 0;"></i>
+                                Some eligibility criteria may vary by state
+                            </li>
+                            <li style="padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #667eea; position: absolute; left: 0;"></i>
+                                Keep proof of eligibility documents ready
+                            </li>
+                        </ul>
+                    </div>
+                `;
+
+                // Documents Tab
+                const docs = Array.isArray(db.documents) ? db.documents : [];
+                let docsHtml = '<h3><i class="fas fa-file-pdf"></i> Required Documents</h3>';
+                if (docs.length > 0) {
+                    docsHtml += '<ul class="document-list">';
+                    docs.forEach(doc => {
+                        docsHtml += `<li>${doc}</li>`;
+                    });
+                    docsHtml += '</ul>';
+                } else {
+                    docsHtml += '<p>Check official website for document requirements.</p>';
+                }
+                docsHtml += `
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #ffc10715 0%, #ff9a0015 100%); border-radius: 12px; border-left: 4px solid #ffc107;">
+                        <h4 style="color: #ff6b6b; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-lightbulb"></i> Document Preparation Tips
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-arrow-right" style="color: #ff9a00; position: absolute; left: 0;"></i>
+                                Ensure all documents are recent and valid
+                            </li>
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-arrow-right" style="color: #ff9a00; position: absolute; left: 0;"></i>
+                                Keep both original and certified copies
+                            </li>
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-arrow-right" style="color: #ff9a00; position: absolute; left: 0;"></i>
+                                Prepare digital PDF copies for online submission
+                            </li>
+                            <li style="padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-arrow-right" style="color: #ff9a00; position: absolute; left: 0;"></i>
+                                Take clear photographs of physical documents
+                            </li>
+                        </ul>
+                    </div>
+                `;
+                document.getElementById('documentsContent').innerHTML = docsHtml;
+
+                // Process Tab
+                const steps = Array.isArray(db.steps) ? db.steps : [];
+                let stepsHtml = '<h3><i class="fas fa-shoe-prints"></i> Step-by-Step Application Process</h3>';
+                if (steps.length > 0) {
+                    stepsHtml += '<ol class="steps-list">';
+                    steps.forEach((step, idx) => {
+                        stepsHtml += `<li data-number="${idx + 1}">${step}</li>`;
+                    });
+                    stepsHtml += '</ol>';
+                } else {
+                    stepsHtml += '<p>Check official website for step-by-step process.</p>';
+                }
+                stepsHtml += `
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #2196f315 0%, #21cbf315 100%); border-radius: 12px; border-left: 4px solid #2196F3;">
+                        <h4 style="color: #2196F3; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-star"></i> Pro Tips for Success
+                        </h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #2196F3; position: absolute; left: 0;"></i>
+                                Apply early in the morning to avoid queues
+                            </li>
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #2196F3; position: absolute; left: 0;"></i>
+                                Keep copies of the receipt and reference number
+                            </li>
+                            <li style="margin-bottom: 0.7rem; padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #2196F3; position: absolute; left: 0;"></i>
+                                Track your application status using the reference number
+                            </li>
+                            <li style="padding-left: 1.5rem; position: relative;">
+                                <i class="fas fa-check" style="color: #2196F3; position: absolute; left: 0;"></i>
+                                Contact support immediately if you face any issues
+                            </li>
+                        </ul>
+                    </div>
+                `;
+                document.getElementById('processContent').innerHTML = stepsHtml;
+            }
+
+            // Full Details Tab
+            if (data.detailedGuide) {
+                const formattedGuide = data.detailedGuide
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/_(.*?)_/g, '<em>$1</em>')
+                    .replace(/^### (.*?)$/gm, '<h3>$1</h3>')
+                    .replace(/^## (.*?)$/gm, '<h2>$1</h2>')
+                    .replace(/^# (.*?)$/gm, '<h1>$1</h1>')
+                    .replace(/\n\n/g, '</p><p>')
+                    .replace(/^\- (.*?)$/gm, '<li>$1</li>')
+                    .replace(/^\d+\. (.*?)$/gm, '<li>$1</li>');
+                
+                document.getElementById('detailedContent').innerHTML = '<p>' + formattedGuide + '</p>';
+            }
+
+            // Footer
+            document.getElementById('footerContent').innerHTML = `
+                <p><i class="fas fa-info-circle"></i> <strong>Disclaimer:</strong> This information is compiled from official government sources and databases. For official applications and the latest updates, always verify directly with the concerned government department.</p>
+                <p style="margin-top: 1rem; color: #999; font-size: 13px;">
+                    🔗 Data Sources: ${data.sourcesUsed.join(', ')} | 
+                    ✓ Confidence Level: ${data.confidenceLevel} | 
+                    📅 Last Updated: ${new Date(data.timestamp).toLocaleString()}
+                </p>
+            `;
+        }
+
+        // Load default guidance on page load
+        window.addEventListener('load', () => {
+            fetchGuidance('aadhaar');
+        });
+
+        // Allow Enter key for search
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchService();
+            }
+        });
+    </script>
+</body>
+</html>
