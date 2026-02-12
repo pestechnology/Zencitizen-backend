@@ -3,246 +3,278 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zen Citizen | Government Guidance AI</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/components.css">
+    <title>Zen Citizen - Apply Online, Bribe Offline</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/zen.css">
+    <style>
+        body {
+            background: white;
+            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="navbar-container">
-            <div class="navbar-logo">
-                <i class="fas fa-leaf"></i>
-                <span>Zen Citizen</span>
+    <nav class="zen-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>Zen Citizen</h1>
             </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+            <ul class="nav-links">
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#guides">Guides</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#how">How It Works</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Government Guidance Made Simple</h1>
-            <p class="hero-subtitle">AI-powered assistance for Indian government services. Find answers instantly.</p>
-            <div class="hero-search">
-                <input type="text" id="heroSearchInput" class="search-input" placeholder="Ask about passport, voter ID, driving license...">
-                <button class="search-btn" onclick="searchFromHero()">
+    <section class="zen-hero">
+        <div class="hero-inner">
+            <h1 class="zen-tagline">"Apply Online, Bribe Offline"</h1>
+            
+            <div class="hero-content">
+                <p class="hero-text">
+                    India's digital facade makes it seem like everything is online, but buggy websites, confusing interfaces, and system outages force people back to government offices – where they end up paying bribes or relying on middlemen.
+                </p>
+                
+                <p class="hero-text">
+                    Zen Citizen explains procedures in simple language, shares workarounds and undocumented information. We empower citizens to confidently navigate bureaucracy and challenge petty corruption.
+                </p>
+                
+                <p class="hero-note">Our team is entirely volunteer-based.</p>
+                
+                <a href="#" class="cta-button" onclick="openVolunteerForm(event)">
+                    <i class="fas fa-hands-helping"></i> Volunteer with Us
+                </a>
+            </div>
+
+            <!-- Search Section -->
+            <div class="search-section">
+                <input type="text" id="searchInput" class="search-box" placeholder="Search for a guide or service...">
+                <button class="search-btn" onclick="performSearch()">
                     <i class="fas fa-search"></i>
                 </button>
-            </div>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number">7+</span>
-                    <span class="stat-label">Services</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">5</span>
-                    <span class="stat-label">Verified Sources</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-number">AI</span>
-                    <span class="stat-label">Verified</span>
-                </div>
-            </div>
-        </div>
-        <div class="hero-image">
-            <div class="floating-card card-1">
-                <i class="fas fa-passport"></i>
-                <span>Passport</span>
-            </div>
-            <div class="floating-card card-2">
-                <i class="fas fa-id-card"></i>
-                <span>Voter ID</span>
-            </div>
-            <div class="floating-card card-3">
-                <i class="fas fa-car"></i>
-                <span>License</span>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title">Available Services</h2>
-            <p class="section-subtitle">Browse all government services with verified guidance</p>
+    <!-- Mission Section -->
+    <section id="mission" class="zen-section mission-section">
+        <div class="section-content">
+            <h2>Our Mission</h2>
+            <p>
+                We believe that government services should be accessible to everyone, not just those who can afford middlemen or bribes. 
+                Through clear documentation, practical examples, and community knowledge sharing, we make bureaucracy less opaque.
+            </p>
+        </div>
+    </section>
+
+    <!-- Community Testimonials -->
+    <section id="community" class="zen-section community-section">
+        <div class="section-content">
+            <h2>What the Community is Saying</h2>
             
-            <div class="services-grid" id="servicesGrid">
-                <!-- Services dynamically loaded -->
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <p class="quote">
+                        "The power of social media and knowledge sharing. Got the eKhata corrected last week. Thanks to all those who shared their experience, special thanks to @giridharvagale (Zen Citizen volunteer) for telling me about 'Receiving Clerk Login'…"
+                    </p>
+                    <p class="attribution">— @khazikhaleel</p>
+                    <a href="https://x.com/KhaziKhaleel/status/1866219558018675035" target="_blank" class="view-link">View on Twitter →</a>
+                </div>
+
+                <div class="testimonial">
+                    <p class="quote">
+                        "Fantastic work! You have consolidated all potential issues & given potential fix."
+                    </p>
+                    <p class="attribution">— @shridharprabhu</p>
+                    <a href="https://x.com/shridharprabhu/status/1864531983919141277" target="_blank" class="view-link">View on Twitter →</a>
+                </div>
+
+                <div class="testimonial">
+                    <p class="quote">
+                        "Thank you, got my eKhata. Was very skeptical if the process would be as easy as it was mentioned, however, I followed your guidance and BBMP videos. Uploaded the documents yesterday, and 1 hour back got an SMS that the final eKhata was ready. Paid ₹125 & took a print."
+                    </p>
+                    <p class="attribution">— @Nitin2183</p>
+                    <a href="https://x.com/Nitin2183/status/1874065236359278951" target="_blank" class="view-link">View on Twitter →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practical Examples -->
+    <section id="guides" class="zen-section examples-section">
+        <div class="section-content">
+            <h2>Examples of Practical Information</h2>
+            <p class="section-intro">Real-world scenarios and solutions from our community guides</p>
+            
+            <div class="examples-list">
+                <div class="example-item">
+                    <h3>The Printer Ploy</h3>
+                    <p class="scenario">
+                        <strong>Scenario:</strong> "After submitting the Khata application online, ARO called and asked me to submit the hard copy in the BBMP ward office, because their printer is not working"
+                    </p>
+                    <p class="solution">
+                        <strong>What's Happening:</strong> This is a ploy to make you visit the office and solicit a bribe in person. 
+                        Every Zen Citizen guide will specify if and when a visit to the office is required, as well as what to expect during the process—including potential challenges and how to avoid them.
+                    </p>
+                </div>
+
+                <div class="example-item">
+                    <h3>Hidden Document Requirements</h3>
+                    <p class="scenario">
+                        <strong>Scenario:</strong> "In the Legal Heir Certificate application, one of the requirements is 'document evidence related to family members'"
+                    </p>
+                    <p class="solution">
+                        <strong>What's Happening:</strong> Only ration cards are accepted as evidence, although this is not explicitly stated.
+                        Our guides help you understand these undocumented requirements before you waste time.
+                    </p>
+                </div>
+
+                <div class="example-item">
+                    <h3>Unwritten Dress Codes</h3>
+                    <p class="scenario">
+                        <strong>Scenario:</strong> "Applicants who go to the Road Transport Office (RTO) are not allowed to take a driving test if they are dressed in shorts."
+                    </p>
+                    <p class="solution">
+                        <strong>What's Happening:</strong> This is not a rule; just the way things are done. Best to comply.
+                        We document these unwritten expectations so you're prepared.
+                    </p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- How It Works -->
-    <section id="how-it-works" class="how-it-works">
-        <div class="container">
-            <h2 class="section-title">How Zen Citizen Works</h2>
-            <p class="section-subtitle">Advanced AI with multi-source verification</p>
+    <section id="how" class="zen-section how-section">
+        <div class="section-content">
+            <h2>How It Works</h2>
             
-            <div class="workflow">
-                <div class="workflow-step">
+            <div class="steps">
+                <div class="step">
                     <div class="step-number">1</div>
-                    <h3>Your Question</h3>
-                    <p>Ask about any Indian government service</p>
-                    <i class="fas fa-comments"></i>
+                    <h3>Search</h3>
+                    <p>Ask a question about any government service in simple language</p>
                 </div>
-                <div class="workflow-arrow"><i class="fas fa-arrow-right"></i></div>
                 
-                <div class="workflow-step">
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="step">
                     <div class="step-number">2</div>
-                    <h3>AI Processing</h3>
-                    <p>Identifies service and fetches from multiple sources</p>
-                    <i class="fas fa-brain"></i>
+                    <h3>Verify</h3>
+                    <p>We cross-reference official sources and community knowledge</p>
                 </div>
-                <div class="workflow-arrow"><i class="fas fa-arrow-right"></i></div>
                 
-                <div class="workflow-step">
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                
+                <div class="step">
                     <div class="step-number">3</div>
-                    <h3>Multi-Source Verification</h3>
-                    <p>Official sites, verified sources, community forums</p>
-                    <i class="fas fa-check-double"></i>
-                </div>
-                <div class="workflow-arrow"><i class="fas fa-arrow-right"></i></div>
-                
-                <div class="workflow-step">
-                    <div class="step-number">4</div>
-                    <h3>Verified Response</h3>
-                    <p>Structured, verified guidance with confidence scores</p>
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-            </div>
-
-            <div class="sources-info">
-                <h3>Information Sources</h3>
-                <div class="sources-grid">
-                    <div class="source">
-                        <i class="fas fa-building"></i>
-                        <h4>Official Government Sites</h4>
-                        <p>.gov.in verified sources</p>
-                    </div>
-                    <div class="source">
-                        <i class="fas fa-certificate"></i>
-                        <h4>Verified Websites</h4>
-                        <p>Trusted private organizations</p>
-                    </div>
-                    <div class="source">
-                        <i class="fas fa-users"></i>
-                        <h4>Community Forums</h4>
-                        <p>Reddit & YouTube discussions</p>
-                    </div>
-                    <div class="source">
-                        <i class="fas fa-microchip"></i>
-                        <h4>AI Synthesis</h4>
-                        <p>ChatGPT verification & synthesis</p>
-                    </div>
+                    <h3>Learn</h3>
+                    <p>Get clear, practical guidance with real examples and workarounds</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Chat Section -->
-    <section id="chat" class="chat-section">
-        <div class="container">
-            <h2 class="section-title">Ask Zen Citizen</h2>
-            <p class="section-subtitle">Get instant, verified guidance on government services</p>
+    <!-- Chat Interface -->
+    <section id="chat" class="zen-section chat-section">
+        <div class="section-content">
+            <h2>Ask Zen Citizen</h2>
+            <p class="section-intro">Get instant guidance from our AI-powered assistant</p>
             
             <div class="chat-container">
-                <div class="chat-box">
-                    <div class="messages" id="messagesContainer">
-                        <div class="system-message">
-                            <i class="fas fa-info-circle"></i>
-                            <span>Welcome! Ask me about any Indian government service.</span>
-                        </div>
-                    </div>
-                    
-                    <div class="chat-input-area">
-                        <input type="text" id="chatInput" class="chat-input" placeholder="E.g., How do I apply for passport? Or tell me about voter ID in Maharashtra...">
-                        <button class="chat-send-btn" onclick="sendQuestion()">
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Welcome to Zen Citizen! Ask any question about Indian government services.</p>
                     </div>
                 </div>
-
-                <div class="chat-sidebar">
-                    <h3>Quick Services</h3>
-                    <div class="quick-services" id="quickServices">
-                        <!-- Dynamically loaded -->
-                    </div>
-
-                    <h3 style="margin-top: 2rem;">Recent Searches</h3>
-                    <div class="recent-searches" id="recentSearches">
-                        <p style="color: #999; font-size: 0.9rem;">Your searches will appear here</p>
-                    </div>
+                
+                <div class="chat-input-wrapper">
+                    <input type="text" id="chatInput" class="chat-input" placeholder="E.g., How do I apply for a passport? What about voter ID in Maharashtra?">
+                    <button class="chat-submit" onclick="sendChatMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Results Modal -->
-    <div id="resultsModal" class="modal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeResults()">&times;</button>
-            
-            <div class="results-container" id="resultsContainer">
-                <!-- Results dynamically loaded -->
+    <!-- Recent Results -->
+    <section id="results" class="zen-section results-section" style="display: none;">
+        <div class="section-content">
+            <h2>Latest Answer</h2>
+            <div class="results-display" id="resultsDisplay"></div>
+        </div>
+    </section>
+
+    <!-- Available Guides -->
+    <section id="all-guides" class="zen-section guides-list-section">
+        <div class="section-content">
+            <h2>All Available Guides</h2>
+            <div class="guides-grid" id="guidesGrid">
+                <p class="loading">Loading guides...</p>
             </div>
         </div>
-    </div>
-
-    <!-- Loading Spinner -->
-    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
-        <div class="spinner"></div>
-        <p>Gathering verified information...</p>
-    </div>
+    </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Zen Citizen</h4>
-                    <p>AI-powered government service guidance with verified multi-source information.</p>
-                </div>
-                <div class="footer-section">
-                    <h4>Services</h4>
-                    <ul>
-                        <li><a href="#">Passport</a></li>
-                        <li><a href="#">Voter ID</a></li>
-                        <li><a href="#">Driving License</a></li>
-                        <li><a href="#">Aadhaar</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Information</h4>
-                    <ul>
-                        <li><a href="#">How It Works</a></li>
-                        <li><a href="#">About</a></li>
-                        <li><a href="#">Privacy</a></li>
-                        <li><a href="#">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Connect</h4>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-linkedin"></i></a>
-                        <a href="#"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
+    <footer class="zen-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Zen Citizen</h3>
+                <p>Making government services accessible to everyone.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Zen Citizen. All rights reserved. | Not affiliated with government agencies.</p>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#mission">About Us</a></li>
+                    <li><a href="#community">Community</a></li>
+                    <li><a href="#guides">Guides</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </div>
+            
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <ul class="social-links">
+                    <li><a href="https://github.com/zen-citizen" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                    <li><a href="#" target="_blank"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 Zen Citizen. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Copyright</a></p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                Supported by <a href="https://www.malpaniventures.com/philanthropy" target="_blank">Malpani Ventures</a>
+            </p>
         </div>
     </footer>
 
-    <script src="js/main.js"></script>
+    <!-- Volunteer Modal -->
+    <div id="volunteerModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeVolunteerForm()">&times;</button>
+            <h2>Volunteer with Zen Citizen</h2>
+            <p>Join our team of volunteers to help citizens navigate bureaucracy!</p>
+            <a href="https://forms.gle/TKwxWceZ9aL3uEQ88" target="_blank" class="button">Go to Volunteer Form</a>
+        </div>
+    </div>
+
+    <script src="js/zen.js"></script>
 </body>
 </html>
